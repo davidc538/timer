@@ -11,9 +11,16 @@
 #include <cstdint>
 #include <cassert>
 
+unsigned char ToLower(unsigned char input) {
+	if (input >= 'A' && input <= 'Z') {
+		return input - ('A' - 'a');
+	}
+	return input;
+}
+
 std::string LowerCase(std::string_view sv) {
 	std::string lower = std::string(sv);
-	std::transform(lower.begin(), lower.end(), lower.begin(), ::tolower);
+	std::transform(lower.begin(), lower.end(), lower.begin(), ToLower);
 	return lower;
 }
 
